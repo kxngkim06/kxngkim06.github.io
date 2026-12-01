@@ -1,7 +1,7 @@
 const pages=[["index.html","Home"],["about.html","About me"],["goals.html","Career goals"],["projects.html","Projects"],["experience.html","Experience"],["skills.html","Skills"],["coursework.html","Course work"],["contact.html","Contact"]];
 const here=location.pathname.split("/").pop()||"index.html";
 const nav=document.createElement("nav");nav.className="side";nav.id="nav";nav.setAttribute("aria-label","Main");
-nav.innerHTML="<b>Kanghyun Kim<i>.</i></b>"+pages.map(([h,t,c])=>`<a href="${h}" class="${c||""} ${h===here||(h==="projects.html"&&/open-wake|mini-rover|sat-math|dbf-/.test(here))?"on":""}">${t}</a>`).join("");
+nav.innerHTML="<b>Kanghyun Kim<i>.</i></b>"+pages.map(([h,t,c])=>`<a href="${h}" class="${c||""} ${h===here||(h==="projects.html"&&/wake-switch|mini-rover|sat-math|dbf-/.test(here))?"on":""}">${t}</a>`).join("");
 nav.insertAdjacentHTML("beforeend",'<a class="dl" href="resume.pdf" target="_blank" rel="noopener">Download resume &#8599;</a>');
 nav.querySelectorAll('a[href$=".pdf"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
 const mb=document.createElement("button");mb.id="mb";mb.textContent="Menu";mb.setAttribute("aria-controls","nav");
@@ -9,7 +9,7 @@ mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expan
 document.body.prepend(nav);document.body.prepend(mb);
 document.querySelectorAll("img").forEach(i=>i.addEventListener("error",()=>{const d=document.createElement("div");d.className="ph"+(i.classList.contains("q")?" q":"");d.textContent=i.classList.contains("q")?"":"Add image: "+i.getAttribute("src");i.replaceWith(d)}));
 
-const ic={"index.html":"👋","about.html":"🙋","resume.html":"📄","goals.html":"🎯","projects.html":"🛠️","open-wake-switch.html":"💡","experience.html":"💼","skills.html":"⚙️","coursework.html":"📚","contact.html":"✉️"};
+const ic={"index.html":"👋","about.html":"🙋","resume.html":"📄","goals.html":"🎯","projects.html":"🛠️","wake-switch.html":"💡","experience.html":"💼","skills.html":"⚙️","coursework.html":"📚","contact.html":"✉️"};
 const mn=document.querySelector("main"),cv=document.createElement("div"),ie=document.createElement("div");cv.className="cover";ie.className="icon";ie.setAttribute("aria-hidden","true");ie.textContent=ic[here]||"📁";mn.prepend(ie);mn.prepend(cv);
 
 const fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap";document.head.appendChild(fl);
