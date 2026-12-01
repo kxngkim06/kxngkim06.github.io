@@ -3,9 +3,7 @@
 <span class="sticker">Discovery Project</span>
 <h1>Wake Switch</h1>
 <p class="meta">Personal project | ESP32, servo, 3D-printed mount, phone web app | Nov to Dec 2026</p>
-<figure><div class="ph">Photo coming soon: Wake Switch installed on the wall</div><figcaption>Wake Switch installed on my room's light switch</figcaption></figure>
-<!-- When the photo is ready, save it as images/wake-switch.jpg and replace the line above with:
-<figure><img src="images/wake-switch.jpg" alt="Wake Switch installed on a wall light switch"><figcaption>Wake Switch installed on my room's light switch</figcaption></figure> -->
+<figure class="fs"><img src="images/wake-switch.jpg" alt="Wake Switch installed on a wall light switch, with the red electronics box beside the black servo bracket"><figcaption>Wake Switch installed on my room's light switch</figcaption></figure>
 
 <h2>The problem</h2>
 <p>I wanted my room light to turn on by itself at a set time in the morning. Smart switches can do this, but they replace the wall switch and mean working on the wiring behind it. I wanted a device that leaves the wall untouched: it sits on top of the existing switch, flips it with a servo, and comes off again with two screws.</p>
@@ -17,7 +15,7 @@
 <li><b>Firmware.</b> Written in C++ in the Arduino IDE. The ESP32 keeps time over NTP with automatic daylight saving, tries several saved Wi-Fi networks in turn, and moves the servo when a command or a scheduled time arrives.</li>
 <li><b>Phone control.</b> A small web page on GitHub Pages has ON and OFF buttons and a separate wake time for each weekday, plus an optional auto-off. It talks to the ESP32 through a cloud MQTT broker (EMQX) over TLS.</li>
 </ul>
-<figure><img src="images/wake-switch-cad.jpg" alt="CAD model of the servo bracket and fork mounted on a switch plate"><figcaption>CAD model of the final bracket, servo, and fork on the switch plate</figcaption></figure>
+<figure class="fs"><img src="images/wake-switch-cad.jpg" alt="CAD model of the servo bracket and fork mounted on a switch plate"><figcaption>CAD model of the final bracket, servo, and fork on the switch plate</figcaption></figure>
 
 <h2>Problems I ran into</h2>
 <h3>A bad breadboard connection</h3>
@@ -34,7 +32,7 @@
 
 <h3>Designing a fork that actually flips the switch</h3>
 <p>To stop guessing, I measured the switch lever with calipers: 8 mm wide, sticking out 14 mm, and 12.55 mm tall at its tip. From these numbers I worked out that the lever tilts about ±26° and pivots about 13 mm behind the cover plate. With an AI assistant, I built a scripted CAD model and simulated the fork sweeping through the lever's path, checking that the fork clears the lever at rest, pushes it past its snap point, and never hits the bracket. Because the simulation can't capture the switch's real stiffness, I printed three forks with different V angles so I could pick the right one on the wall.</p>
-<figure><img src="images/wake-switch-fork.jpg" alt="Fork with a pocket shaped to fit the servo horn"><figcaption>The fork has a 3 mm pocket that wraps the metal servo horn</figcaption></figure>
+<figure class="fs fxs"><img src="images/wake-switch-fork.jpg" alt="Fork with a pocket shaped to fit the servo horn"><figcaption>The fork has a 3 mm pocket that wraps the metal servo horn</figcaption></figure>
 <p>The fork also needed to survive the servo's torque. A single screw would have carried all the load and worn out the plastic hole, so the fork has a pocket that wraps the horn. The pocket walls take the twisting force: at the servo's full 20 kg·cm, they see about 3 MPa, well under what PLA can handle.</p>
 
 <h3>Calibration on the wall</h3>
@@ -42,12 +40,10 @@
 
 <h2>The outcome</h2>
 <p>On December 1, 2026, Wake Switch was installed on my room's light switch. It turns the light on and off from my phone and switched the light on by itself at a scheduled time. The wall and its wiring are untouched.</p>
-<figure><div class="ph">Video coming soon: turning the light on and off from my phone</div><figcaption>ON and OFF from the phone</figcaption></figure>
-<!-- When the video is ready, replace the line above with:
-<figure><video class="vid" controls playsinline preload="metadata" poster="images/wake-switch-onoff-poster.jpg"><source src="images/wake-switch-onoff.mp4" type="video/mp4"></video><figcaption>ON and OFF from the phone</figcaption></figure> -->
-<figure><div class="ph">Video coming soon: the light turning on at a scheduled time</div><figcaption>Scheduled wake-up</figcaption></figure>
-<!-- When the video is ready, replace the line above with:
-<figure><video class="vid" controls playsinline preload="metadata" poster="images/wake-switch-schedule-poster.jpg"><source src="images/wake-switch-schedule.mp4" type="video/mp4"></video><figcaption>Scheduled wake-up</figcaption></figure> -->
+<div class="vpair">
+<figure><video class="vid" controls playsinline preload="metadata" poster="images/wake-switch-onoff-poster.jpg"><source src="images/wake-switch-onoff.mp4" type="video/mp4"></video><figcaption>Turning the light off and on from the phone</figcaption></figure>
+<figure><video class="vid" controls playsinline preload="metadata" poster="images/wake-switch-schedule-poster.jpg"><source src="images/wake-switch-schedule.mp4" type="video/mp4"></video><figcaption>Setting a one-time wake-up, then the light turning on by itself</figcaption></figure>
+</div>
 
 <h2>What I took from it</h2>
 <p>Most of my time went into problems the code couldn't see: a loose contact, a network that blocked traffic, parts that didn't fit, and a servo that broke. The project went faster once I stopped guessing and started measuring, first the switch lever, then the servo and horn, and checked a design on paper before printing it. I also learned to leave room for the real world, like printing several fork versions instead of trusting one prediction.</p>
