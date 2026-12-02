@@ -17,6 +17,14 @@
 </ul>
 <figure class="fs"><img src="images/wake-switch-cad.jpg" alt="CAD model of the servo bracket and fork mounted on a switch plate"><figcaption>CAD model of the final bracket, servo, and fork on the switch plate</figcaption></figure>
 
+<h2>Progress over the semester</h2>
+<ul>
+<li><b>Early November.</b> Tested the ESP32 and servo on a breadboard and wrote the first firmware.</li>
+<li><b>Mid November.</b> Moved phone control to a cloud MQTT broker after the campus network blocked direct connections, and built the web app with per-day wake times.</li>
+<li><b>Late November.</b> Printed and tested the first mount, then redesigned it. The original servo failed, so I switched to the DS3218MG and designed a new bracket and fork.</li>
+<li><b>December 1.</b> Installed the final version on the wall, calibrated it, and confirmed both phone control and a scheduled wake-up.</li>
+</ul>
+
 <h2>Problems I ran into</h2>
 <h3>A bad breadboard connection</h3>
 <p>My first test sketch printed to the serial monitor as expected, but the servo didn't move. The code looked right, so instead of rewriting it I wired the servo straight to the ESP32 pins. It moved immediately. The fault was a loose breadboard contact, which serial output could never have shown me.</p>
@@ -45,8 +53,18 @@
 <figure><video class="vid" controls playsinline preload="metadata" poster="images/wake-switch-schedule-poster.jpg"><source src="images/wake-switch-schedule.mp4" type="video/mp4"></video><figcaption>Setting a one-time wake-up, then the light turning on by itself</figcaption></figure>
 </div>
 
+<h2>ECE skills I gained</h2>
+<ul>
+<li><b>Embedded programming.</b> Writing ESP32 firmware in C++ that handles Wi-Fi, time sync, a schedule, and servo control together.</li>
+<li><b>Networking for devices.</b> Using MQTT through a cloud broker over TLS so a device on a restricted network can still be controlled.</li>
+<li><b>Power and actuators.</b> Driving a high-torque servo with PWM from its own 5 V supply, with a shared ground and a capacitor to handle current spikes.</li>
+<li><b>Hardware debugging.</b> Separating code problems from wiring problems, like the loose breadboard contact and the jammed servo.</li>
+<li><b>Mechanical design.</b> Measuring with calipers, modeling parts in CAD, and designing 3D-printed parts with screw holes, nut pockets, and fit tolerances.</li>
+</ul>
+
 <h2>What I took from it</h2>
 <p>Most of my time went into problems the code couldn't see: a loose contact, a network that blocked traffic, parts that didn't fit, and a servo that broke. The project went faster once I stopped guessing and started measuring, first the switch lever, then the servo and horn, and checked a design on paper before printing it. I also learned to leave room for the real world, like printing several fork versions instead of trusting one prediction.</p>
+<p>The project also made my interest in embedded systems and robotics more concrete. I enjoyed the moment when code turned into a physical action, and I want more of that kind of work.</p>
 
 <h2>What's next</h2>
 <p>I want to run it every morning for a few weeks and log how often it succeeds, add a status readout to the web page so I can see if a command failed, and tidy the wiring inside the box.</p>
