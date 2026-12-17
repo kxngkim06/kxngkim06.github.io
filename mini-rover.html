@@ -1,14 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mini Rover Challenge | Kanghyun Kim</title><link rel="stylesheet" href="style.css"></head><body><main>
-<span class="sticker">In progress</span>
+<span class="sticker">Team project</span>
 <h1>Mini Rover Challenge</h1>
-<p class="meta">RoboJackets, RoboNav Electrical Training final project, Fall 2026</p>
+<p class="meta">RoboJackets, RoboNav Electrical Training final project | Oct 14 to Dec 2, 2026</p>
+<figure class="fs"><img src="images/mini-rover-side.png" alt="Our mini rover from the side, with its black arm extended and the electronics deck on top"><figcaption>Our rover, built on pre-made RoboJackets hardware</figcaption></figure>
+<div class="stats"><div><b>2nd</b><span>of 4 teams on Dec 2, 2026</span></div><div><b>11 V</b><span>3S LiPo battery</span></div><div><b>3</b><span>buck converters</span></div><div><b>4</b><span>DC motors on 2 drivers</span></div></div>
+
 <h2>The challenge</h2>
-<p>RoboJackets is running a Mini Rover Challenge. Four teams each start from pre-made rover hardware, choose the electrical components together, write Arduino code, and drive the rover over Bluetooth. Teams score points by completing tasks on a game field in timed attempts.</p>
+<p>RoboJackets' RoboNav Electrical Training ended with a final project: four teams each started from pre-made rover hardware, chose the electrical components together, wrote the code, and drove the rover on a game field. Each team got two 8-minute attempts, and the highest score in the shortest time won.</p>
+<div class="tw"><table><thead><tr><th>Task</th><th>Points</th></tr></thead><tbody><tr><td>Move forward</td><td>+3</td></tr><tr><td>Red bucket placed on a red zone</td><td>+6</td></tr><tr><td>Green bucket placed on a green zone</td><td>+8</td></tr><tr><td>Small ball in S1</td><td>+10</td></tr><tr><td>Large ball in S2</td><td>+15</td></tr><tr><td>Cone knocked over</td><td>−5</td></tr></tbody></table></div>
+<p>The training before the build covered Arduino and communication basics, motors and motor controllers, soldering and crimping, and power management. We started the challenge build on October 14 and competed on December 2. Our team placed 2nd of 4. Two of the other teams did not finish a working robot.</p>
+
 <h2>My role</h2>
-<p>We chose the components as a team. I drew our rover's electrical diagram and did the soldered wiring.</p>
-<h2>What I've done so far</h2>
-<p>The diagram starts from an 11 V battery and a fuse box. From the fuse box, power splits three ways: one buck converter for the two servos, one buck converter for the Arduino Uno, and a direct feed to two L298N motor drivers. The Arduino sends control signals to the servos and to the motor drivers, which run four DC motors. I also soldered the wiring.</p>
-<h2>What's next</h2>
-<p>Next I'm moving to the software side: programming the Arduino in the Arduino IDE so the rover can be driven over Bluetooth. I'll add the finished diagram, photos of the rover, and results to this page as the project moves forward.</p>
+<p>I owned the electrical hardware: I drew the wiring diagram, helped choose the parts, and soldered and wired the rover. The software side was handled by teammates, mainly a firmware team member. I contributed ideas but did not write the code.</p>
+
+<h2>The electrical design</h2>
+<p>Power comes from a 3S LiPo battery (11.1 V, 5200 mAh) through an XT60 connector and a fuse box. From the fuse box, an 11 V line splits to the two L298N motor drivers and to three buck converters. Two buck converters each step the voltage down to 6 V for one of the two servos that move the arm. The third powers the Arduino Uno and the ESP32.</p>
+<p>The four 12 V DC motors are wired in pairs. The two left motors share one L298N driver and the two right motors share the other, so each side always moves in the same direction at the same speed. The Arduino Uno takes commands from the ESP32 and sends control signals to the motor drivers and the servos.</p>
+<figure><img src="images/mini-rover-diagram.png" alt="Wiring diagram: battery, fuse box, three buck converters, ESP32, Arduino Uno, two L298N drivers, two servos, and four DC motors"><figcaption>The wiring diagram I drew in draw.io. GND connections are left out for clarity.</figcaption></figure>
+<figure class="fs"><img src="images/mini-rover-electronics.jpg" alt="Top view of the rover's electronics deck with the Arduino Uno, two L298N drivers, three buck converters and a breadboard"><figcaption>The electronics deck: Arduino Uno, two L298N drivers, three buck converters, and a breadboard</figcaption></figure>
+
+<h2>What I built by hand</h2>
+<p>I soldered the buck converters and the motor connections, made the battery connector myself, built the wiring harness, and checked continuity and voltage with a multimeter before powering the rover.</p>
+
+<h2>Challenges</h2>
+<ul>
+<li><b>The servos catching.</b> When a servo moved past about 30 degrees, parts inside it caught at first and would not turn further. I did not solve this myself. The team worked around it in firmware.</li>
+<li><b>Soldering.</b> Some joints did not hold, and I redid them several times before they were reliable.</li>
+<li><b>A missing tool.</b> I had a screwdriver bit that fit the screws but no handle for it, so I joined the bit to a pair of tweezers and made my own tool.</li>
+<li><b>Bluetooth to wireless through the ESP32.</b> The team first planned to drive the rover through a Bluetooth module. It was hard to get connected, and with about a week left it still was not working, so the team switched to controlling the rover through the ESP32. The Bluetooth module is not in the final rover. The idea came up in team discussion, and a firmware team member implemented it.</li>
+</ul>
+
+<h2>On the field</h2>
+<div class="vpair"><figure><img src="images/mini-rover-top.png" alt="Top view of the rover with its arm over a red task bucket"><figcaption>Top view with the arm over a task bucket</figcaption></figure><figure><img src="images/mini-rover-angle.png" alt="Three-quarter view of the rover with its arm raised"><figcaption>The arm raised</figcaption></figure></div>
+<figure><video class="vid" controls playsinline preload="metadata" poster="images/mini-rover-demo-poster.jpg"><source src="images/mini-rover-demo.mp4" type="video/mp4"></video><figcaption>The rover driving on the game field</figcaption></figure>
+<p><a class="btn" href="https://youtu.be/EDom2_W26vo" target="_blank" rel="noopener">Watch the full competition run on YouTube</a></p>
+
+<h2>What I took from it</h2>
+<p>I learned to plan a power system from what each part needs: 12 V for the motors, 6 V for the servos, and a lower supply for the controllers. I also learned that soldering takes practice, and that testing with a multimeter before power-up saves time.</p>
 </main><script src="script.js"></script></body></html>
